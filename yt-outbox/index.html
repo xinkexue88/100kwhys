@@ -137,6 +137,16 @@
   </div>
 </div>
 
+<div class="card" data-date="2026-12-05">
+  <div class="ttl">文件來源（下載原片・發片用）</div>
+  <p class="note">上面三支的原片檔案都在這裡。點「下載」把檔案存到本地，再上傳到催眠站發。光看片發不了，必須先下載檔案。</p>
+  <div class="btns">
+    <a class="btn" href="ns02-brand-v6.mp4" download>下載 0001 原片</a>
+    <a class="btn" href="ns04-brand-v6.mp4" download>下載 0004 原片</a>
+    <a class="btn" href="ns06-brand-v6.mp4" download>下載 0006 原片（先別發・還暗）</a>
+  </div>
+</div>
+
 <div class="card" data-date="2026-11-28">
   <div class="meta">
     <span class="tag">Y029</span>
@@ -408,18 +418,10 @@ function sortCards(oldest){
     var d=(a.getAttribute('data-date')||'').localeCompare(b.getAttribute('data-date')||'');
     return oldest? d : -d;
   });
-  var anchor=document.getElementById('filesrc');
-  cards.forEach(function(c){ if(anchor){ document.body.insertBefore(c,anchor); } else { document.body.appendChild(c); } });
+  cards.forEach(function(c){ document.body.appendChild(c); });
 }
 sortCards(false);
 </script>
 
-<div id="filesrc" style="margin:24px 0 8px;padding:16px;border:2px solid #2e7d32;border-radius:12px;">
-  <div class="ttl" style="font-size:20px;font-weight:700;">文件來源（下載原片用）</div>
-  <p class="note">要親手發片，先在這裡下載原片檔案，再上傳到催眠站。三支都在本頁同一個地方，不用另找。</p>
-  <p>0001（可發）：<a href="ns02-brand-v6.mp4">ns02-brand-v6.mp4</a></p>
-  <p>0004（可發）：<a href="ns04-brand-v6.mp4">ns04-brand-v6.mp4</a></p>
-  <p>0006（先別發，本體還暗，換亮沒做完）：<a href="ns06-brand-v6.mp4">ns06-brand-v6.mp4</a></p>
-</div>
 </body>
 </html>
