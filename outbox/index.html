@@ -85,6 +85,7 @@
 <body>
 <h1>1111待發箱（888）</h1>
 <p class="sub">888 備稿，你親手發。稿子按順序排好，發一條少一條。</p>
+<div class="btns" style="margin-bottom:18px"><button onclick="render(true)">最新在前（按這個）</button> <button onclick="render(false)">最舊在前</button></div>
 <div id="queue"></div>
 <footer>流程：複製或點「在 X 打開」→ 核對 → 親手按發帖。發完告訴 888 核對入賬。<br>2026-11-13 新規：X 發帖全歸出品人，888 只填箱、不再代發。<br>保留規矩：當天已發的條目不清除，至少保留到當晚 24:00；過了半夜才摺疊歸檔，永遠不刪。</footer>
 
@@ -398,7 +399,13 @@ function copyText(t, el) {
 }
 
 var queue = document.getElementById("queue");
-DRAFTS.forEach(function (d) {
+function render(newest) {
+  queue.innerHTML = "";
+  var arr = DRAFTS.slice().sort(function (a, b) {
+    var x = parseInt(a.id, 10) || 0, y = parseInt(b.id, 10) || 0;
+    return newest ? y - x : x - y;
+  });
+  arr.forEach(function (d) {
   var card = document.createElement("div");
   card.className = "card";
 
@@ -452,7 +459,9 @@ DRAFTS.forEach(function (d) {
   card.appendChild(btns);
   card.appendChild(msg);
   queue.appendChild(card);
-});
+  });
+}
+render(true);
 </script>
 </body>
 </html>
